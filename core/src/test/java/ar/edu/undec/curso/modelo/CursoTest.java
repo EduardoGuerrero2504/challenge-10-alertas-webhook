@@ -1,5 +1,6 @@
 package ar.edu.undec.curso.modelo;
 
+import ar.edu.undec.curso.exception.CursoInvalidaException;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
@@ -30,7 +31,7 @@ public class CursoTest {
                 () -> assertEquals("CUR-001", curso.getCodigo()),
                 () -> assertEquals("Programación Java", curso.getTitulo()),
                 () -> assertEquals(30,curso.getCupoMaximo()),
-                () -> assertEquals(LocalDate.of(2027,3,1), curso.getFechaInicio),
+                () -> assertEquals(LocalDate.of(2027,3,1), curso.getFechaInicio()),
                 () -> assertEquals(EstadoCurso.BORRADOR, curso.getEstado()),
                 () -> assertEquals(new BigDecimal("50000"), curso.getArancel())
 
@@ -81,6 +82,22 @@ public class CursoTest {
 
         ));
 
+    }
+
+    @Test
+    void instance_codigoInvalido_lanzaExcepcion() {
+
+        assertThrows(CursoInvalidaException.class, () ->
+                Curso.instance(
+                        UUID.randomUUID(),
+                        "CUR001",
+                        "Programacion Java",
+                        30,
+                        LocalDate.of(2027, 3, 10),
+                        EstadoCurso.BORRADOR,
+                        new BigDecimal("50000")
+                )
+        );
     }
 
     @Test
@@ -244,7 +261,7 @@ public class CursoTest {
 
         );
 
-        assertFalse(curso.estaCompleto(30));
+        assertTrue(curso.estaCompleto(30));
     }
 
     @Test
