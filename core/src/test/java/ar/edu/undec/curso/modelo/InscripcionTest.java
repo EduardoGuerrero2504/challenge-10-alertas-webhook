@@ -1,5 +1,6 @@
 package ar.edu.undec.curso.modelo;
 
+import ar.edu.undec.curso.exception.InscripcionInvalidaException;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
@@ -42,7 +43,7 @@ public class InscripcionTest {
                 () -> assertEquals(id, inscripcion.getId()),
                 () -> assertEquals(curso, inscripcion.getCurso()),
                 () -> assertEquals("edu921953@gmail.com", inscripcion.getEstudianteEmail()),
-                () -> assertEquals("Juan Perez", inscripcion.getEstudianteNombre()),
+                () -> assertEquals("Eduardo Javier Guerrero", inscripcion.getEstudianteNombre()),
                 () -> assertEquals(LocalDateTime.of(2027,2,15,10,40), inscripcion.getFechaInscripcion()),
                 () -> assertEquals(EstadoInscripcion.PENDIENTE_PAGO, inscripcion.getEstado()),
                 () -> assertEquals(new BigDecimal("50000"), inscripcion.getMontoAbonado())
@@ -177,7 +178,7 @@ public class InscripcionTest {
                 "CUR-001",
                 "Programación Java",
                 30,
-                LocalnullDate.of(2027,3,1),
+                LocalDate.of(2027,3,1),
                 EstadoCurso.PUBLICADO,
                 new BigDecimal("50000")
         );
